@@ -102,3 +102,6 @@ Enabled project-wide via `.claude/settings.json`: `superpowers`, `mattpocock-ski
 Installed via `npx skills` (non-interactive, tracked in `skills-lock.json`) under `.claude/skills/`:
 - Git/GitHub: `git-commit`, `git-guardrails-claude-code`, `using-git-worktrees`, `conventional-commit`, `git-flow-branch-creator`.
 - Spec-kit: `speckit-constitution`, `speckit-specify`, `speckit-plan`, `speckit-tasks`, `speckit-implement`, `speckit-clarify`, `speckit-analyze`, `speckit-checklist`, `speckit-converge`, `speckit-taskstoissues`.
+- plane-mcp-server stack: `fastmcp-client-cli` (discover/call tools on MCP servers), `testing-python` (pytest design, fixtures, mocking, async — from the FastMCP maintainers), `pydantic` (data modeling, constraints, model hierarchies).
+- Matrix/Element/Synapse: `matrix-administration` (Synapse admin API — room health, user offboarding, homeserver-admin operations), `matrix-communication` (composing/sending Matrix messages, E2EE-aware).
+- plane-workspace database: `postgresql-code-review`, `postgresql-table-design` (schema design, indexing, query review for the Django/Postgres backend).

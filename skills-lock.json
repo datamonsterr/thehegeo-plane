@@ -7,6 +7,12 @@
       "skillPath": "skills/conventional-commit/SKILL.md",
       "computedHash": "f29c9486cede6c7b2df0cfb0a2e4aa67446552b991bcf17d1b309e903171f03d"
     },
+    "fastmcp-client-cli": {
+      "source": "jlowin/fastmcp",
+      "sourceType": "github",
+      "skillPath": "skills/fastmcp-client-cli/SKILL.md",
+      "computedHash": "ef06a047ab5fd88d52aa6972b274b146638ff7078cfc1b4e54aa5450212c7b32"
+    },
     "git-commit": {
       "source": "github/awesome-copilot",
       "sourceType": "github",
@@ -24,6 +30,42 @@
       "sourceType": "github",
       "skillPath": "skills/misc/git-guardrails-claude-code/SKILL.md",
       "computedHash": "8c29552c621da0121427306afd92f8e02f47f446cdb0b55ceae01de6879fcb3a"
+    },
+    "matrix-administration": {
+      "source": "netresearch/matrix-skill",
+      "sourceType": "github",
+      "skillPath": "skills/matrix-administration/SKILL.md",
+      "computedHash": "d22d35802324442c05ffd230495c8899a9f8e1242f31ff853076edef59f23ee1"
+    },
+    "matrix-communication": {
+      "source": "netresearch/matrix-skill",
+      "sourceType": "github",
+      "skillPath": "skills/matrix-communication/SKILL.md",
+      "computedHash": "613e90859ac6d0b524ecf3dfe6d5e64181b305ebbc31ed450ca94a5bae0d48f2"
+    },
+    "postgresql-code-review": {
+      "source": "github/awesome-copilot",
+      "sourceType": "github",
+      "skillPath": "skills/postgresql-code-review/SKILL.md",
+      "computedHash": "1167ec9449aa866e16bc7449e05ab4d391cdce95a0b0c5e1155b793160471eb5"
+    },
+    "postgresql-table-design": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "skillPath": "plugins/database-design/skills/postgresql/SKILL.md",
+      "computedHash": "dcace78e5cef7d8dce8ffef7ebee146e6c83a438aa4cf80bf502730e870c02d4"
+    },
+    "pydantic": {
+      "source": "pydantic/skills",
+      "sourceType": "github",
+      "skillPath": "skills/pydantic/SKILL.md",
+      "computedHash": "2f523749fc2edc5cb3b73435a282373cd69209682be7992b6cde333f30d59254"
+    },
+    "testing-python": {
+      "source": "jlowin/fastmcp",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/python-tests/SKILL.md",
+      "computedHash": "7cf77d5efd75cef2f46857e41116d32da757ec7ead7167f56333fa7021c5fa0f"
     },
     "using-git-worktrees": {
       "source": "obra/superpowers",
