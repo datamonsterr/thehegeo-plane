@@ -7,7 +7,9 @@ Guidance for Claude Code when working in this repository (`thehegeo-plane`).
 A workspace that wraps two independently-versioned git submodules and the tooling to develop them against either a shared VPS environment or fully local stacks:
 
 - **`plane-mcp-server/`** — Python/FastMCP Model Context Protocol server exposing Plane's project management API as MCP tools (`fastmcp`, `pydantic`, `uv`). Remote: `git@github.com:fukemy/plane-mcp-server.git`.
-- **`plane-workspace/`** — A customized fork of Plane (project management tool) for self-hosted Community Edition, targeting `plane.thehegeo.com` / workspace `so-khcn-hanoi`. Django API + React/TypeScript frontends (`web`, `admin`, `space`), managed with `pnpm`/`turbo`. Remote: `https://github.com/fukemy/plane-workspace`.
+- **`plane-workspace/`** — A customized fork of Plane (project management tool) for self-hosted Community Edition, targeting `plane.thehegeo.com` / workspace `so-khcn-hanoi`. Django API + React/TypeScript frontends (`web`, `admin`, `space`), managed with `pnpm`/`turbo`. Remote: `git@github.com:fukemy/plane-workspace.git`.
+
+Both submodule remotes use SSH consistently (see `.gitmodules`).
 
 The broader system this belongs to: **Element (Matrix client) — Synapse (Matrix homeserver) — GeoAgent/openclaw (AI agent runtime) — plane-mcp-server**. openclaw agents run on the VPS, each with its own Matrix bot identity, and use `plane-mcp-server` as an MCP tool server to interact with Plane on the user's behalf, backed by a self-hosted Qwen model via a LiteLLM-compatible endpoint.
 
@@ -21,6 +23,7 @@ thehegeo-plane/
 │   └── settings.json      # enables superpowers plugin, project env
 ├── .env.example           # copy to .env, fill in VPS/Plane/LiteLLM credentials
 ├── .env                    # gitignored — real credentials live here only
+├── .specify/               # spec-kit (speckit) — constitution, templates, workflows
 ├── mise.toml              # workspace-wide + per-submodule tasks
 ├── plane-mcp-server/       # git submodule
 └── plane-workspace/        # git submodule
@@ -86,6 +89,16 @@ mise run up / down      # everything
 
 See `.claude/rules/development.md` for git/submodule workflow, formatting/lint commands, and the full local-vs-VPS decision rule.
 
+## Spec-driven development (speckit)
+
+This project is initialized with [GitHub spec-kit](https://github.com/github/spec-kit) (`specify` CLI). The project constitution lives at `.specify/memory/constitution.md` (submodule integrity, test-first MCP tools, environment-aware architecture, secret hygiene, simplicity — see that file for the full rationale). Workflow: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`, with optional `/speckit-clarify`, `/speckit-analyze`, `/speckit-checklist` in between.
+
 ## Plugins
 
-`superpowers` is enabled project-wide via `.claude/settings.json`.
+Enabled project-wide via `.claude/settings.json`: `superpowers`, `mattpocock-skills` (TDD, grill-with-docs), `pyright-lsp`, `typescript-lsp`, `github`, `claude-md-management`, `code-simplifier`.
+
+## Skills
+
+Installed via `npx skills` (non-interactive, tracked in `skills-lock.json`) under `.claude/skills/`:
+- Git/GitHub: `git-commit`, `git-guardrails-claude-code`, `using-git-worktrees`, `conventional-commit`, `git-flow-branch-creator`.
+- Spec-kit: `speckit-constitution`, `speckit-specify`, `speckit-plan`, `speckit-tasks`, `speckit-implement`, `speckit-clarify`, `speckit-analyze`, `speckit-checklist`, `speckit-converge`, `speckit-taskstoissues`.
