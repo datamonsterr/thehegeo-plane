@@ -1,0 +1,6 @@
+[submodule "plane-mcp-server"]
+	path = plane-mcp-server
+	url = git@github.com:fukemy/plane-mcp-server.git
+[submodule "plane-workspace"]
+	path = plane-workspace
+	url = https://github.com/fukemy/plane-workspace

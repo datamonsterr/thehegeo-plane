@@ -1,0 +1,103 @@
+[tools]
+uv = "0.9.18"
+node = "22.18.0"
+
+[env]
+_.file = ".env"
+
+# --- plane-mcp-server ---
+
+[tasks."mcp:install"]
+description = "Install plane-mcp-server dependencies"
+dir = "plane-mcp-server"
+run = "uv pip install -e '.[dev]'"
+
+[tasks."mcp:test"]
+description = "Run plane-mcp-server unit tests"
+dir = "plane-mcp-server"
+run = "uv run pytest"
+
+[tasks."mcp:lint"]
+description = "Lint plane-mcp-server"
+dir = "plane-mcp-server"
+run = "uv run ruff check plane_mcp/"
+
+[tasks."mcp:fmt"]
+description = "Format plane-mcp-server"
+dir = "plane-mcp-server"
+run = "uv run ruff format plane_mcp/"
+
+[tasks."mcp:up"]
+description = "Build and start the plane-mcp container"
+dir = "plane-mcp-server"
+run = "docker compose -f docker-compose.mcp.yml up -d --build"
+
+[tasks."mcp:down"]
+description = "Stop the plane-mcp container"
+dir = "plane-mcp-server"
+run = "docker compose -f docker-compose.mcp.yml down"
+
+# --- plane-workspace ---
+
+[tasks."web:install"]
+description = "Install plane-workspace JS dependencies"
+dir = "plane-workspace"
+run = "pnpm install"
+
+[tasks."web:setup"]
+description = "Generate plane-workspace .env files from examples (run once)"
+dir = "plane-workspace"
+run = "./setup.sh"
+
+[tasks."web:dev"]
+description = "Run plane-workspace dev servers (web:3000, admin:3001)"
+dir = "plane-workspace"
+run = "pnpm dev"
+
+[tasks."web:lint"]
+description = "Run plane-workspace format+lint+type checks"
+dir = "plane-workspace"
+run = "pnpm check"
+
+[tasks."web:fix"]
+description = "Auto-fix plane-workspace format/lint issues"
+dir = "plane-workspace"
+run = "pnpm fix"
+
+[tasks."web:test-api"]
+description = "Run apps/api Django/pytest suite in its isolated Docker stack"
+dir = "plane-workspace"
+run = "docker compose -f docker-compose-test.yml up --build --abort-on-container-exit --exit-code-from api-tests"
+
+[tasks."web:test-api-down"]
+description = "Tear down the apps/api test stack"
+dir = "plane-workspace"
+run = "docker compose -f docker-compose-test.yml down -v"
+
+[tasks."web:up"]
+description = "Build and start the full local Plane stack"
+dir = "plane-workspace"
+run = "docker compose up -d --build"
+
+[tasks."web:down"]
+description = "Stop the full local Plane stack"
+dir = "plane-workspace"
+run = "docker compose down"
+
+# --- workspace-wide ---
+
+[tasks."test"]
+description = "Run all test suites (mcp + web api)"
+depends = ["mcp:test", "web:test-api"]
+
+[tasks."lint"]
+description = "Run all lint checks (mcp + web)"
+depends = ["mcp:lint", "web:lint"]
+
+[tasks."up"]
+description = "Start everything (local Plane stack + mcp)"
+depends = ["web:up", "mcp:up"]
+
+[tasks."down"]
+description = "Stop everything"
+depends = ["mcp:down", "web:down"]

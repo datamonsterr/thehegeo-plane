@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
+  },
+  "env": {
+    "PLANE_BASE_URL": "http://103.252.74.63:3331"
+  }
+}
